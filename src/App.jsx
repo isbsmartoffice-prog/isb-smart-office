@@ -1008,9 +1008,11 @@ export default function App() {
       <header className="bg-[#101D35] text-white sticky top-0 z-50 border-b border-white/10 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-4">
           <button onClick={() => navigate('home')} className="flex items-center gap-3 text-left">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#D4AF62] to-[#b0893e] flex items-center justify-center shadow-md">
-              <span className="text-[#101D35] font-black text-lg tracking-tighter">ISB</span>
-            </div>
+            <img
+              src="/logo-isb.png"
+              alt="ISB Smart Office Logo"
+              className="h-11 w-auto object-contain rounded-lg"
+            />
             <div>
               <div className="font-extrabold text-base sm:text-lg tracking-wide text-white leading-tight">
                 ISB <span className="text-[#D4AF62]">SMART OFFICE</span>
@@ -1136,6 +1138,13 @@ export default function App() {
                 </div>
                 <div className="lg:col-span-5">
                   <div className="bg-white/5 border border-white/10 backdrop-blur rounded-3xl p-6 space-y-5 shadow-2xl">
+                    <div className="flex justify-center">
+                      <img
+                        src="/profil-isb.jpeg"
+                        alt="Profil ISB Smart Office"
+                        className="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-[#D4AF62] shadow-xl"
+                      />
+                    </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="bg-[#0c1629] p-4 rounded-2xl border border-white/5">
                         <div className="text-2xl sm:text-3xl font-black text-[#D4AF62]">500+</div>
@@ -1152,6 +1161,25 @@ export default function App() {
                       <div className="bg-[#0c1629] p-4 rounded-2xl border border-white/5">
                         <div className="text-2xl sm:text-3xl font-black text-[#D4AF62]">4.9/5</div>
                         <div className="text-xs text-slate-300 mt-1">Kepuasan Pelanggan</div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="bg-[#0c1629] p-3.5 rounded-2xl border border-white/5">
+                        <div className="text-xl sm:text-2xl font-black text-[#D4AF62]">500+</div>
+                        <div className="text-[11px] text-slate-300 mt-0.5">Proyek Digital Selesai</div>
+                      </div>
+                      <div className="bg-[#0c1629] p-3.5 rounded-2xl border border-white/5">
+                        <div className="text-xl sm:text-2xl font-black text-[#D4AF62]">120+</div>
+                        <div className="text-[11px] text-slate-300 mt-0.5">UMKM & Perusahaan</div>
+                      </div>
+                      <div className="bg-[#0c1629] p-3.5 rounded-2xl border border-white/5">
+                        <div className="text-xl sm:text-2xl font-black text-[#D4AF62]">15%</div>
+                        <div className="text-[11px] text-slate-300 mt-0.5">Komisi Mitra Hingga</div>
+                      </div>
+                      <div className="bg-[#0c1629] p-3.5 rounded-2xl border border-white/5">
+                        <div className="text-xl sm:text-2xl font-black text-[#D4AF62]">4.9/5</div>
+                        <div className="text-[11px] text-slate-300 mt-0.5">Kepuasan Pelanggan</div>
                       </div>
                     </div>
                     <div className="bg-gradient-to-r from-[#D4AF62]/20 to-transparent p-4 rounded-2xl border border-[#D4AF62]/30 flex items-center justify-between">
@@ -1255,12 +1283,24 @@ export default function App() {
         {/* ABOUT PAGE */}
         {activePage === 'about' && (
           <section className="max-w-5xl mx-auto px-4 py-14 space-y-8">
-            <div className="bg-[#101D35] text-white rounded-3xl p-8 sm:p-12 shadow-xl">
-              <div className="text-[#D4AF62] font-bold text-xs uppercase tracking-widest mb-2">Tentang Kami</div>
-              <h2 className="text-3xl font-extrabold mb-4">ISB SMART OFFICE</h2>
-              <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
-                ISB Smart Office adalah platform jasa digital terintegrasi yang menggabungkan keahlian kreatif, administrasi bisnis modern, serta kecerdasan buatan (AI) untuk membantu UMKM, perusahaan, dan organisasi bekerja lebih cerdas, menghasilkan karya lebih baik, dan bertumbuh lebih cepat.
-              </p>
+            <div className="bg-[#101D35] text-white rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col md:flex-row items-center gap-8">
+              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-[#9a7128] via-[#fff2b2] to-[#D4AF62] shadow-xl shrink-0">
+                <img
+                  src="/profil-isb.jpg"
+                  alt="Profil ISB Smart Office"
+                  className="w-full h-full rounded-full object-cover bg-[#0c1629]"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              </div>
+              <div>
+                <div className="text-[#D4AF62] font-bold text-xs uppercase tracking-widest mb-2">Tentang Kami</div>
+                <h2 className="text-3xl font-extrabold mb-4">ISB SMART OFFICE</h2>
+                <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+                  ISB Smart Office adalah platform jasa digital terintegrasi yang menggabungkan keahlian kreatif, administrasi bisnis modern, serta kecerdasan buatan (AI) untuk membantu UMKM, perusahaan, dan organisasi bekerja lebih cerdas, menghasilkan karya lebih baik, dan bertumbuh lebih cepat. Contoh portofolio karya kami juga dapat dilihat langsung pada media sosial resmi **ISB SMART OFFICE**.
+                </p>
+              </div>
             </div>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-white p-6 rounded-2xl border border-slate-200">
@@ -1370,9 +1410,12 @@ export default function App() {
         {/* PORTFOLIO PAGE */}
         {activePage === 'portfolio' && (
           <section className="max-w-7xl mx-auto px-4 py-14">
-            <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
               <h2 className="text-3xl font-extrabold text-[#101D35]">Portfolio Unggulan ISB</h2>
-              <p className="text-slate-600 text-sm mt-2">Contoh karya desain, branding, company profile, dan dokumen bisnis kami.</p>
+              <p className="text-slate-600 text-sm">Contoh karya desain, branding, company profile, dan dokumen bisnis kami.</p>
+              <div className="inline-block mt-2 px-4 py-2 rounded-xl bg-[#101D35]/5 border border-[#D4AF62]/40 text-xs text-[#101D35]">
+                Contoh portofolio lengkap lainnya dapat dilihat pada media sosial resmi <strong>ISB SMART OFFICE</strong> (IG &amp; @thread: <strong>isbsm4rtoffice</strong> • FB &amp; YouTube: <strong>Iweddudul Serba Bisa</strong> • TikTok: <strong>smart saham syariah</strong>).
+              </div>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {PORTFOLIO_ITEMS.map(item => (
@@ -1921,7 +1964,10 @@ export default function App() {
                 </button>
               </div>
               <div className="text-xs text-slate-500 pt-4 border-t">
-                Email: isbsmartoffice@gmail.com • Surabaya, Jawa Timur
+                Email: isbsmartoffice@gmail.com • Surabaya, Jawa Timur •{' '}
+                <a href="https://isb-smart-office-blond.vercel.app/" target="_blank" rel="noreferrer" className="text-[#101D35] font-bold hover:underline">
+                  isb-smart-office-blond.vercel.app
+                </a>
               </div>
             </div>
           </section>
@@ -2212,7 +2258,7 @@ export default function App() {
               const myOrders = orders.filter(o => o.referralCode === currentUser.refCode);
               const payable = myOrders.filter(o => o.commissionStatus === 'PAYABLE').reduce((s, o) => s + o.commissionAmount, 0);
               const pending = myOrders.filter(o => ['PENDING', 'APPROVED'].includes(o.commissionStatus)).reduce((s, o) => s + o.commissionAmount, 0);
-              const refLink = `https://isbsmartoffice.com/?ref=${currentUser.refCode}`;
+              const refLink = `https://isb-smart-office-blond.vercel.app/?ref=${currentUser.refCode}`;
 
               return (
                 <div className="space-y-6">
@@ -2392,6 +2438,12 @@ export default function App() {
               <p className="text-slate-400 mt-1">Work Smarter. Create Better. Grow Faster.</p>
               <p className="text-slate-400 mt-2">WA: 081330527967</p>
               <p className="text-slate-400">Email: isbsmartoffice@gmail.com</p>
+              <p className="text-slate-400">
+                Web:{' '}
+                <a href="https://isb-smart-office-blond.vercel.app/" target="_blank" rel="noreferrer" className="text-[#D4AF62] hover:underline">
+                  https://isb-smart-office-blond.vercel.app/
+                </a>
+              </p>
             </div>
             <div className="space-y-1.5 text-slate-300">
               <div className="font-bold text-[#D4AF62] uppercase tracking-wider text-[11px] mb-2">Media Sosial</div>
